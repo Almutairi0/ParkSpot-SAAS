@@ -9,6 +9,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root "dashboard#show"
+    resource :occupancy, only: :show
     resources :lots, only: %i[ index show new create edit update ] do
       resources :spots, only: %i[ create update ]
     end
