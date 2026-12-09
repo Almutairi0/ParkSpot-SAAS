@@ -41,6 +41,24 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_content
   end
 
+  test "signs a new user up as a student by default" do
+    post registration_path, params: { user: user_params(email_address: "new.student@uoh.edu.sa") }
+
+    assert User.find_by(email_address: "new.student@uoh.edu.sa").student?
+  end
+
+  test "lets a new user sign up as staff" do
+    post registration_path, params: { user: user_params(email_address: "new.staff@uoh.edu.sa").merge(role: "staff") }
+
+    assert User.find_by(email_address: "new.staff@uoh.edu.sa").staff?
+  end
+
+  test "never lets a new user sign themselves up as admin" do
+    post registration_path, params: { user: user_params(email_address: "sneaky@uoh.edu.sa").merge(role: "admin") }
+
+    assert User.find_by(email_address: "sneaky@uoh.edu.sa").student?
+  end
+
   private
     def user_params(email_address:, password: "secret-pass", password_confirmation: password)
       { email_address: email_address, password: password, password_confirmation: password_confirmation }

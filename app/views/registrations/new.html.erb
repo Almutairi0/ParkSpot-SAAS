@@ -20,6 +20,11 @@
   </div>
 
   <div class="field">
+    <%= form.label :role, "I am" %>
+    <%= form.select :role, [ [ "A student", "student" ], [ "A staff member", "staff" ] ] %>
+  </div>
+
+  <div class="field">
     <%= form.label :password %>
     <%= form.password_field :password, required: true, autocomplete: "new-password", maxlength: 72 %>
   </div>

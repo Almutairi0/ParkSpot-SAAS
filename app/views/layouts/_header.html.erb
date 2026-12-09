@@ -3,7 +3,10 @@
 
   <nav>
     <% if authenticated? %>
-      <span class="who"><%= Current.user.email_address %></span>
+      <% if Current.user.admin? %>
+        <%= link_to "Admin", admin_root_path %>
+      <% end %>
+      <span class="who"><%= Current.user.email_address %> (<%= Current.user.role.humanize.downcase %>)</span>
       <%= button_to "Sign out", session_path, method: :delete, class: "link-button" %>
     <% else %>
       <%= link_to "Sign in", new_session_path %>

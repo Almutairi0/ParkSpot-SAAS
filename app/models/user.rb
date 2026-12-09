@@ -1,8 +1,11 @@
 class User < ApplicationRecord
   UNIVERSITY_EMAIL_DOMAIN = "uoh.edu.sa"
+  SELF_REGISTRATION_ROLES = %w[ student staff ].freeze
 
   has_secure_password
   has_many :sessions, dependent: :destroy
+
+  enum :role, { student: 0, staff: 1, admin: 2 }, default: :student, validate: true
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 

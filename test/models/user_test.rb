@@ -43,6 +43,22 @@ class UserTest < ActiveSupport::TestCase
     assert_not stored.authenticate("wrong-pass")
   end
 
+  test "has exactly three roles: student, staff and admin" do
+    assert_equal %w[ student staff admin ], User.roles.keys
+  end
+
+  test "makes new users students by default" do
+    assert build_user.student?
+  end
+
+  test "rejects an unknown role" do
+    user = build_user
+    user.role = "superuser"
+
+    assert_not user.valid?
+    assert user.errors[:role].any?
+  end
+
   private
     def build_user(email_address: "new.student@uoh.edu.sa", password: "secret-pass")
       User.new(email_address: email_address, password: password, password_confirmation: password)
