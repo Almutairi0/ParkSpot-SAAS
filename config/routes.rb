@@ -5,6 +5,9 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root "dashboard#show"
+    resources :lots, only: %i[ index show new create edit update ] do
+      resources :spots, only: %i[ create update ]
+    end
   end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

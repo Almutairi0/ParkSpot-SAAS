@@ -1,0 +1,7 @@
+north:
+  name: North Lot
+  capacity: 10
+
+south:
+  name: South Lot
+  capacity: 4

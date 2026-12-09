@@ -1,0 +1,24 @@
+<% content_for :title, "Parking lots" %>
+
+<h1>Parking lots</h1>
+
+<p><%= link_to "New lot", new_admin_lot_path %></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Lot</th>
+      <th>Capacity</th>
+      <th>Active visitor spots</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @lots.each do |lot| %>
+      <tr>
+        <td><%= link_to lot.name, admin_lot_path(lot) %></td>
+        <td><%= lot.capacity %></td>
+        <td><%= lot.spots.count(&:active?) %> of <%= lot.spots.size %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
