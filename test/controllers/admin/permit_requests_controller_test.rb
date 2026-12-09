@@ -26,8 +26,22 @@ class Admin::PermitRequestsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "No valid student ID.", request.rejection_reason
   end
 
+  test "every decision emails the requester" do
+    assert_enqueued_email_with PermitRequestMailer, :decision, args: [ permit_requests(:pending) ] do
+      patch approve_admin_permit_request_path(permit_requests(:pending))
+    end
+  end
+
+  test "a rejection emails the requester" do
+    assert_enqueued_emails 1 do
+      patch reject_admin_permit_request_path(permit_requests(:pending)), params: { rejection_reason: "No valid student ID." }
+    end
+  end
+
   test "rejecting without a reason is refused" do
-    patch reject_admin_permit_request_path(permit_requests(:pending)), params: { rejection_reason: "  " }
+    assert_no_enqueued_emails do
+      patch reject_admin_permit_request_path(permit_requests(:pending)), params: { rejection_reason: "  " }
+    end
 
     assert permit_requests(:pending).reload.pending?
     assert_equal "Write a reason to reject the request for ABC 1234.", flash[:alert]
