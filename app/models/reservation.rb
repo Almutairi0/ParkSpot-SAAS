@@ -2,7 +2,8 @@ class Reservation < ApplicationRecord
   belongs_to :user
   belongs_to :spot
 
-  scope :overlapping, ->(starts_at, ends_at) { where("starts_at < ? AND ends_at > ?", ends_at, starts_at) }
+  # Cancelled reservations hold no spot, so they never overlap.
+  scope :overlapping, ->(starts_at, ends_at) { where(cancelled_at: nil).where("starts_at < ? AND ends_at > ?", ends_at, starts_at) }
 
   normalizes :visitor_name, with: ->(name) { name.squish }
   normalizes :visitor_plate, with: ->(plate) { plate.squish.upcase }
@@ -16,6 +17,18 @@ class Reservation < ApplicationRecord
   validate :spot_must_be_free, on: :create
 
   before_create { self.reference = "PS-#{SecureRandom.alphanumeric(6).upcase}" }
+
+  def cancelled?
+    cancelled_at.present?
+  end
+
+  def cancellable?
+    !cancelled? && starts_at > Time.current
+  end
+
+  def cancel
+    cancellable? && update(cancelled_at: Time.current)
+  end
 
   private
     def slot_must_end_after_it_starts

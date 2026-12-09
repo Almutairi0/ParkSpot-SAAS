@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_082025) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_082113) do
   create_table "lots", force: :cascade do |t|
     t.string "name", null: false
     t.integer "capacity", null: false
@@ -45,6 +45,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_082025) do
     t.string "reference", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "cancelled_at"
     t.index ["reference"], name: "index_reservations_on_reference", unique: true
     t.index ["spot_id", "starts_at"], name: "index_reservations_on_spot_id_and_starts_at"
     t.index ["spot_id"], name: "index_reservations_on_spot_id"

@@ -47,6 +47,12 @@ class ReservationTest < ActiveSupport::TestCase
     assert build_reservation(spot: spots(:v2), starts_at: at(9), ends_at: at(12)).valid?
   end
 
+  test "a cancelled reservation no longer blocks its slot" do
+    reservations(:tomorrow).cancel
+
+    assert build_reservation(spot: spots(:v1)).valid?
+  end
+
   test "free spots exclude reserved and deactivated spots" do
     free = Spot.free_between(at(10), at(11))
 

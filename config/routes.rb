@@ -3,7 +3,9 @@ Rails.application.routes.draw do
   resources :passwords, param: :token
   resource :registration, only: %i[ new create ]
   resources :permit_requests, only: %i[ index new create ]
-  resources :reservations, only: %i[ index show new create ]
+  resources :reservations, only: %i[ index show new create ] do
+    patch :cancel, on: :member
+  end
 
   namespace :admin do
     root "dashboard#show"
