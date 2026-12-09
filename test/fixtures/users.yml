@@ -1,0 +1,16 @@
+<% password_digest = BCrypt::Password.create("password") %>
+
+one:
+  email_address: one@uoh.edu.sa
+  password_digest: <%= password_digest %>
+  role: student
+
+two:
+  email_address: two@uoh.edu.sa
+  password_digest: <%= password_digest %>
+  role: staff
+
+admin:
+  email_address: admin@uoh.edu.sa
+  password_digest: <%= password_digest %>
+  role: admin

@@ -1,0 +1,9 @@
+<% content_for :title, "ParkSpot" %>
+
+<h1>Welcome to ParkSpot</h1>
+
+<p>You are signed in as <strong><%= Current.user.email_address %></strong> (<%= Current.user.role.humanize.downcase %>).</p>
+
+<% if Current.user.admin? %>
+  <p><%= link_to "Open the Transport Office admin pages", admin_root_path %></p>
+<% end %>

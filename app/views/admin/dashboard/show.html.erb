@@ -1,0 +1,24 @@
+<% content_for :title, "Transport Office admin" %>
+
+<h1>Transport Office admin</h1>
+
+<p>Only admin accounts can see this page.</p>
+
+<h2>Accounts</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Role</th>
+      <th>Accounts</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @user_counts.each do |role, count| %>
+      <tr>
+        <td><%= role.humanize %></td>
+        <td><%= count %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

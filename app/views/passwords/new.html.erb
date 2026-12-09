@@ -1,0 +1,12 @@
+<% content_for :title, "Forgot your password?" %>
+
+<h1>Forgot your password?</h1>
+
+<%= form_with url: passwords_path do |form| %>
+  <div class="field">
+    <%= form.label :email_address, "University email" %>
+    <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@uoh.edu.sa", value: params[:email_address] %>
+  </div>
+
+  <%= form.submit "Email reset instructions" %>
+<% end %>
