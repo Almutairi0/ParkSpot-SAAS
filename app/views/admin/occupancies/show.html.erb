@@ -1,0 +1,37 @@
+<% content_for :title, "Daily occupancy" %>
+
+<h1>Daily occupancy</h1>
+
+<%= form_with url: admin_occupancy_path, method: :get do |form| %>
+  <div class="field">
+    <%= form.label :date %>
+    <%= form.date_field :date, value: @date, required: true %>
+  </div>
+  <%= form.submit "Show", name: nil %>
+<% end %>
+
+<h2><%= l @date, format: :long %></h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Lot</th>
+      <th>Occupied</th>
+      <th>Total spots</th>
+      <th>Occupancy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @lots.each do |lot| %>
+      <% occupied = lot.occupied_on(@date) %>
+      <tr id="<%= dom_id(lot) %>">
+        <td><%= lot.name %></td>
+        <td><%= occupied %></td>
+        <td><%= lot.capacity %></td>
+        <td><%= number_to_percentage(100.0 * occupied / lot.capacity, precision: 0) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<p>Occupied counts approved permits valid on that day plus visitor spots booked that day.</p>
