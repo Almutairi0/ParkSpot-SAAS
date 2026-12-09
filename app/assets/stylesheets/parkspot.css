@@ -105,3 +105,15 @@ td {
 .status-pending { color: #9a6700; }
 .status-approved { color: #1a7f37; }
 .status-rejected { color: #d1242f; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filters .field {
+  margin-bottom: 0;
+}

@@ -1,41 +1,69 @@
 <% content_for :title, "Permit requests" %>
 
-<h1>Pending permit requests</h1>
+<h1>Permit requests</h1>
 
-<% if @permit_requests.empty? %>
-  <p>No requests are waiting for a decision.</p>
-<% else %>
-  <table>
-    <thead>
-      <tr>
-        <th>Submitted</th>
-        <th>Requested by</th>
-        <th>Plate</th>
-        <th>Vehicle</th>
-        <th>Lot</th>
-        <th>Period</th>
-        <th>Decision</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @permit_requests.each do |permit_request| %>
-        <tr id="<%= dom_id(permit_request) %>">
-          <td><%= l permit_request.created_at.to_date %></td>
-          <td><%= permit_request.user.email_address %></td>
-          <td><%= permit_request.plate %></td>
-          <td><%= permit_request.vehicle_type.humanize %></td>
-          <td><%= permit_request.lot.name %></td>
-          <td><%= l permit_request.starts_on %> to <%= l permit_request.ends_on %></td>
-          <td>
-            <%= button_to "Approve", approve_admin_permit_request_path(permit_request), method: :patch %>
-            <%= form_with url: reject_admin_permit_request_path(permit_request), method: :patch do |form| %>
-              <%= form.label :rejection_reason, "Reason", for: "reason_#{permit_request.id}" %>
-              <%= form.text_field :rejection_reason, id: "reason_#{permit_request.id}", required: true %>
-              <%= form.submit "Reject" %>
-            <% end %>
-          </td>
+<%# The form reloads only the results frame below, so the admin stays on the page. %>
+<%= form_with url: admin_permit_requests_path, method: :get, class: "filters",
+      data: { turbo_frame: "permit_requests", turbo_action: "advance" } do |form| %>
+  <div class="field">
+    <%= form.label :status %>
+    <%= form.select :status, [ [ "Any status", "any" ] ] + PermitRequest.statuses.keys.map { [ it.humanize, it ] }, selected: @status %>
+  </div>
+
+  <div class="field">
+    <%= form.label :date, "Submitted on" %>
+    <%= form.date_field :date, value: @date %>
+  </div>
+
+  <div class="field">
+    <%= form.label :plate %>
+    <%= form.search_field :plate, value: @plate, placeholder: "Part of a plate" %>
+  </div>
+
+  <%= form.submit "Filter", name: nil %>
+<% end %>
+
+<%= turbo_frame_tag "permit_requests", target: "_top" do %>
+  <% if @permit_requests.empty? %>
+    <p>No requests match.</p>
+  <% else %>
+    <table>
+      <thead>
+        <tr>
+          <th>Submitted</th>
+          <th>Requested by</th>
+          <th>Plate</th>
+          <th>Vehicle</th>
+          <th>Lot</th>
+          <th>Period</th>
+          <th>Status</th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% @permit_requests.each do |permit_request| %>
+          <tr id="<%= dom_id(permit_request) %>">
+            <td><%= l permit_request.created_at.to_date %></td>
+            <td><%= permit_request.user.email_address %></td>
+            <td><%= permit_request.plate %></td>
+            <td><%= permit_request.vehicle_type.humanize %></td>
+            <td><%= permit_request.lot.name %></td>
+            <td><%= l permit_request.starts_on %> to <%= l permit_request.ends_on %></td>
+            <td>
+              <% if permit_request.pending? %>
+                <%= button_to "Approve", approve_admin_permit_request_path(permit_request), method: :patch %>
+                <%= form_with url: reject_admin_permit_request_path(permit_request), method: :patch do |form| %>
+                  <%= form.label :rejection_reason, "Reason", for: "reason_#{permit_request.id}" %>
+                  <%= form.text_field :rejection_reason, id: "reason_#{permit_request.id}", required: true %>
+                  <%= form.submit "Reject" %>
+                <% end %>
+              <% else %>
+                <span class="status status-<%= permit_request.status %>"><%= permit_request.status.humanize %></span>
+                <% if permit_request.rejected? %><br>Reason: <%= permit_request.rejection_reason %><% end %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
 <% end %>
