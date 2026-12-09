@@ -84,3 +84,24 @@ main {
   background: #ffebe9;
   border: 1px solid #ff8182;
 }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #d0d7de;
+}
+
+.status {
+  font-weight: 600;
+}
+
+.status-pending { color: #9a6700; }
+.status-approved { color: #1a7f37; }
+.status-rejected { color: #d1242f; }
