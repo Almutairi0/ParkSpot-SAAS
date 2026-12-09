@@ -6,6 +6,7 @@
 
 <% unless Current.user.admin? %>
   <p><%= link_to "Request a parking permit", new_permit_request_path %></p>
+  <p><%= link_to "My permit requests", permit_requests_path %></p>
 <% end %>
 
 <% if Current.user.admin? %>

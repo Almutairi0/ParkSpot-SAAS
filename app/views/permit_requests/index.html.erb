@@ -1,0 +1,37 @@
+<% content_for :title, "My permit requests" %>
+
+<h1>My permit requests</h1>
+
+<p><%= link_to "Request a parking permit", new_permit_request_path %></p>
+
+<% if @permit_requests.empty? %>
+  <p>You haven't requested a permit yet.</p>
+<% else %>
+  <table>
+    <thead>
+      <tr>
+        <th>Submitted</th>
+        <th>Plate</th>
+        <th>Lot</th>
+        <th>Period</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @permit_requests.each do |permit_request| %>
+        <tr id="<%= dom_id(permit_request) %>">
+          <td><%= l permit_request.created_at.to_date %></td>
+          <td><%= permit_request.plate %></td>
+          <td><%= permit_request.lot.name %></td>
+          <td><%= l permit_request.starts_on %> to <%= l permit_request.ends_on %></td>
+          <td>
+            <span class="status status-<%= permit_request.status %>"><%= permit_request.status.humanize %></span>
+            <% if permit_request.rejected? %>
+              <br>Reason: <%= permit_request.rejection_reason %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

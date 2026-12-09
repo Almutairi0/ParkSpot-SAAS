@@ -40,6 +40,23 @@ class PermitRequestsControllerTest < ActionDispatch::IntegrationTest
     assert_match "already has a pending request", response.body
   end
 
+  test "lists only the signed-in user's requests with date, plate and status" do
+    sign_in_as users(:one)
+
+    get permit_requests_path
+    assert_response :success
+    assert_select "##{ActionView::RecordIdentifier.dom_id(permit_requests(:pending))}", text: /ABC 1234.*Pending/m
+    assert_select "##{ActionView::RecordIdentifier.dom_id(permit_requests(:pending))} td", text: I18n.l(permit_requests(:pending).created_at.to_date)
+    assert_no_match "XYZ 999", response.body
+  end
+
+  test "shows the reason for a rejected request" do
+    sign_in_as users(:one)
+
+    get permit_requests_path
+    assert_match "Plate does not match the vehicle registration.", response.body
+  end
+
   test "admins don't submit requests" do
     sign_in_as users(:admin)
 
