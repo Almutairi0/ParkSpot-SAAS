@@ -36,6 +36,8 @@ To start the server again later:
 bin/dev            # http://localhost:3000
 ```
 
+`bin/setup` also loads the demo accounts and data below. Sign in at http://localhost:3000.
+
 To reset the database and load the demo data:
 
 ```bash
@@ -53,17 +55,25 @@ The GitHub Actions workflow in `.github/workflows/ci.yml` runs the tests, RuboCo
 
 ## Demo accounts
 
-Filled in under US-12 (Deploy and document). Each role needs one account:
+Created by `db/seeds.rb` in development (`bin/setup` or `bin/rails db:seed`):
 
-| Role | Email | Password |
-|---|---|---|
-| Admin (Transport Office) | _TBD_ | _TBD_ |
-| Staff | _TBD_ | _TBD_ |
-| Student | _TBD_ | _TBD_ |
+| Role | Email | Password | Try |
+|---|---|---|---|
+| Admin (Transport Office) | admin@uoh.edu.sa | parkspot-demo | Manage lots, approve or reject requests, daily occupancy |
+| Staff | staff@uoh.edu.sa | parkspot-demo | Request a permit, reserve and cancel a visitor spot |
+| Student | student@uoh.edu.sa | parkspot-demo | Request a permit, track its status |
+
+The seeds also add two lots (North and South) with visitor spots, and one permit request in each status.
+
+New sign-ups must use a `@uoh.edu.sa` email. Admin accounts can only be created in the seeds or the console.
+
+### Emails
+
+Decision emails (US-11) are not sent in development. Open http://localhost:3000/rails/mailers/permit_request_mailer/decision to see one. Production needs SMTP settings in `config/environments/production.rb`.
 
 ## Deployed app
 
-_Link added under US-12._
+Not deployed yet. Use the setup steps above to run it locally. When it is deployed, put the link here.
 
 ## How we work
 
