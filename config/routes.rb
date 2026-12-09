@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   resource :session
   resources :passwords, param: :token
   resource :registration, only: %i[ new create ]
+  resources :permit_requests, only: %i[ new create ]
 
   namespace :admin do
     root "dashboard#show"

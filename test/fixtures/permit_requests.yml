@@ -1,0 +1,27 @@
+pending:
+  user: one
+  lot: north
+  plate: ABC 1234
+  vehicle_type: car
+  starts_on: <%= Date.current %>
+  ends_on: <%= Date.current + 3.months %>
+  status: pending
+
+approved:
+  user: two
+  lot: north
+  plate: XYZ 999
+  vehicle_type: car
+  starts_on: <%= Date.current - 1.month %>
+  ends_on: <%= Date.current + 3.months %>
+  status: approved
+
+rejected:
+  user: one
+  lot: south
+  plate: OLD 1
+  vehicle_type: motorcycle
+  starts_on: <%= Date.current %>
+  ends_on: <%= Date.current + 1.month %>
+  status: rejected
+  rejection_reason: Plate does not match the vehicle registration.

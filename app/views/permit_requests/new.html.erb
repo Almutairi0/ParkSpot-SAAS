@@ -1,0 +1,34 @@
+<% content_for :title, "Request a parking permit" %>
+
+<h1>Request a parking permit</h1>
+
+<%= form_with model: @permit_request do |form| %>
+  <%= render "shared/errors", record: @permit_request %>
+
+  <div class="field">
+    <%= form.label :plate, "Vehicle plate" %>
+    <%= form.text_field :plate, required: true, maxlength: 10, autofocus: true, placeholder: "ABC 1234" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :vehicle_type %>
+    <%= form.select :vehicle_type, PermitRequest::VEHICLE_TYPES.map { [ it.humanize, it ] }, { include_blank: "Choose…" }, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :lot_id, "Parking lot" %>
+    <%= form.collection_select :lot_id, Lot.order(:name), :id, :name, { include_blank: "Choose…" }, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :starts_on, "Permit starts" %>
+    <%= form.date_field :starts_on, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :ends_on, "Permit ends" %>
+    <%= form.date_field :ends_on, required: true %>
+  </div>
+
+  <%= form.submit "Submit request" %>
+<% end %>
