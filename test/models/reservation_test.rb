@@ -29,6 +29,24 @@ class ReservationTest < ActiveSupport::TestCase
     assert_includes reservation.errors[:spot], "is not available for reservations"
   end
 
+  test "rejects a reservation that overlaps another on the same spot, with a clear message" do
+    reservation = build_reservation(spot: spots(:v1), starts_at: at(11), ends_at: at(13))
+
+    assert_not reservation.valid?
+    assert_includes reservation.errors[:base], "North Lot – V1 is already booked for part of that time. Choose another spot or time."
+  end
+
+  test "rejects a reservation inside or around an existing one" do
+    assert_not build_reservation(spot: spots(:v1), starts_at: at(10), ends_at: at(11)).valid?
+    assert_not build_reservation(spot: spots(:v1), starts_at: at(8), ends_at: at(13)).valid?
+  end
+
+  test "allows back-to-back reservations and the same time on another spot" do
+    assert build_reservation(spot: spots(:v1), starts_at: at(12), ends_at: at(14)).valid?
+    assert build_reservation(spot: spots(:v1), starts_at: at(7), ends_at: at(9)).valid?
+    assert build_reservation(spot: spots(:v2), starts_at: at(9), ends_at: at(12)).valid?
+  end
+
   test "free spots exclude reserved and deactivated spots" do
     free = Spot.free_between(at(10), at(11))
 

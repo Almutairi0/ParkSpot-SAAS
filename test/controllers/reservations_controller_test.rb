@@ -24,6 +24,16 @@ class ReservationsControllerTest < ActionDispatch::IntegrationTest
     assert_match reservation.reference, response.body
   end
 
+  test "refuses a booking for a spot taken in the meantime" do
+    assert_no_difference -> { Reservation.count } do
+      post reservations_path, params: { reservation: { spot_id: spots(:v1).id, starts_at: at(10), ends_at: at(11),
+                                                       visitor_name: "Omar", visitor_plate: "GST 200" } }
+    end
+
+    assert_response :unprocessable_content
+    assert_match "is already booked for part of that time", response.body
+  end
+
   test "shows errors for missing visitor details" do
     assert_no_difference -> { Reservation.count } do
       post reservations_path, params: { reservation: { spot_id: spots(:v2).id, starts_at: at(10), ends_at: at(11),
