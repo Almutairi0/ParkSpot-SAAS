@@ -9,6 +9,12 @@ Rails.application.routes.draw do
     resources :lots, only: %i[ index show new create edit update ] do
       resources :spots, only: %i[ create update ]
     end
+    resources :permit_requests, only: :index do
+      member do
+        patch :approve
+        patch :reject
+      end
+    end
   end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

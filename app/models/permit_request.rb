@@ -13,6 +13,15 @@ class PermitRequest < ApplicationRecord
   validates :starts_on, :ends_on, presence: true
   validate :period_must_end_after_it_starts
   validate :plate_must_not_have_another_pending_request, if: :pending?
+  validates :rejection_reason, presence: true, if: :rejected?
+
+  def approve
+    update(status: :approved, rejection_reason: nil)
+  end
+
+  def reject(reason)
+    update(status: :rejected, rejection_reason: reason.to_s.strip.presence)
+  end
 
   private
     def period_must_end_after_it_starts
