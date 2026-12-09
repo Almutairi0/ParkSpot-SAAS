@@ -4,6 +4,10 @@
 
 <p>You are signed in as <strong><%= Current.user.email_address %></strong> (<%= Current.user.role.humanize.downcase %>).</p>
 
+<% unless Current.user.admin? %>
+  <p><%= link_to "Request a parking permit", new_permit_request_path %></p>
+<% end %>
+
 <% if Current.user.admin? %>
   <p><%= link_to "Open the Transport Office admin pages", admin_root_path %></p>
 <% end %>

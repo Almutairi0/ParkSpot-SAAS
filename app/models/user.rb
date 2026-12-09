@@ -4,6 +4,7 @@ class User < ApplicationRecord
 
   has_secure_password
   has_many :sessions, dependent: :destroy
+  has_many :permit_requests, dependent: :destroy
 
   enum :role, { student: 0, staff: 1, admin: 2 }, default: :student, validate: true
 
