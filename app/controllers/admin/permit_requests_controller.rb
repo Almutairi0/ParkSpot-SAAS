@@ -7,11 +7,13 @@ class Admin::PermitRequestsController < Admin::BaseController
 
   def approve
     @permit_request.approve
+    PermitRequestMailer.decision(@permit_request).deliver_later
     redirect_to admin_permit_requests_path, notice: "Approved the request for #{@permit_request.plate}."
   end
 
   def reject
     if @permit_request.reject(params[:rejection_reason])
+      PermitRequestMailer.decision(@permit_request).deliver_later
       redirect_to admin_permit_requests_path, notice: "Rejected the request for #{@permit_request.plate}."
     else
       redirect_to admin_permit_requests_path, alert: "Write a reason to reject the request for #{@permit_request.plate}."

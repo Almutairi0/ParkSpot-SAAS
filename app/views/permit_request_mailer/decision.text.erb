@@ -1,0 +1,7 @@
+Your parking permit request for <%= @permit_request.plate %> (<%= @permit_request.lot.name %>, <%= l @permit_request.starts_on %> to <%= l @permit_request.ends_on %>) was <%= @permit_request.status %>.
+<% if @permit_request.rejected? %>
+
+Reason: <%= @permit_request.rejection_reason %>
+<% end %>
+
+See your requests: <%= permit_requests_url %>
