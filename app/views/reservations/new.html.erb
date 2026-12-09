@@ -1,0 +1,50 @@
+<% content_for :title, "Reserve a visitor spot" %>
+
+<h1>Reserve a visitor spot</h1>
+
+<h2>1. Choose the date and time</h2>
+
+<%= form_with url: new_reservation_path, method: :get do |form| %>
+  <div class="field">
+    <%= form.label :starts_at, "From" %>
+    <%= form.datetime_local_field :starts_at, value: @reservation.starts_at&.strftime("%Y-%m-%dT%H:%M"), required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :ends_at, "Until" %>
+    <%= form.datetime_local_field :ends_at, value: @reservation.ends_at&.strftime("%Y-%m-%dT%H:%M"), required: true %>
+  </div>
+
+  <%= form.submit "Find free spots", name: nil %>
+<% end %>
+
+<% if @free_spots %>
+  <h2>2. Choose a spot and enter your guest</h2>
+
+  <% if @free_spots.empty? && @reservation.errors.none? %>
+    <p>No visitor spots are free at that time. Try another time.</p>
+  <% else %>
+    <%= form_with model: @reservation do |form| %>
+      <%= render "shared/errors", record: @reservation %>
+      <%= form.hidden_field :starts_at, value: @reservation.starts_at&.iso8601 %>
+      <%= form.hidden_field :ends_at, value: @reservation.ends_at&.iso8601 %>
+
+      <div class="field">
+        <%= form.label :spot_id, "Free spot" %>
+        <%= form.collection_select :spot_id, @free_spots, :id, :name, { include_blank: "Choose…" }, required: true %>
+      </div>
+
+      <div class="field">
+        <%= form.label :visitor_name, "Guest's name" %>
+        <%= form.text_field :visitor_name, required: true, maxlength: 100 %>
+      </div>
+
+      <div class="field">
+        <%= form.label :visitor_plate, "Guest's plate" %>
+        <%= form.text_field :visitor_plate, required: true, maxlength: 10 %>
+      </div>
+
+      <%= form.submit "Reserve spot" %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -7,6 +7,7 @@
         <%= link_to "Admin", admin_root_path %>
       <% else %>
         <%= link_to "My requests", permit_requests_path %>
+        <%= link_to "Visitor spots", reservations_path if Current.user.staff? %>
       <% end %>
       <span class="who"><%= Current.user.email_address %> (<%= Current.user.role.humanize.downcase %>)</span>
       <%= button_to "Sign out", session_path, method: :delete, class: "link-button" %>

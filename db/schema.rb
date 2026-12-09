@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_081856) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_082025) do
   create_table "lots", force: :cascade do |t|
     t.string "name", null: false
     t.integer "capacity", null: false
@@ -33,6 +33,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_081856) do
     t.index ["lot_id"], name: "index_permit_requests_on_lot_id"
     t.index ["plate"], name: "index_permit_requests_on_pending_plate", unique: true, where: "status = 0"
     t.index ["user_id"], name: "index_permit_requests_on_user_id"
+  end
+
+  create_table "reservations", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "spot_id", null: false
+    t.datetime "starts_at", null: false
+    t.datetime "ends_at", null: false
+    t.string "visitor_name", null: false
+    t.string "visitor_plate", null: false
+    t.string "reference", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reference"], name: "index_reservations_on_reference", unique: true
+    t.index ["spot_id", "starts_at"], name: "index_reservations_on_spot_id_and_starts_at"
+    t.index ["spot_id"], name: "index_reservations_on_spot_id"
+    t.index ["user_id"], name: "index_reservations_on_user_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -65,6 +81,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_081856) do
 
   add_foreign_key "permit_requests", "lots"
   add_foreign_key "permit_requests", "users"
+  add_foreign_key "reservations", "spots"
+  add_foreign_key "reservations", "users"
   add_foreign_key "sessions", "users"
   add_foreign_key "spots", "lots"
 end
