@@ -1,0 +1,44 @@
+<% content_for :title, @lot.name %>
+
+<h1><%= @lot.name %></h1>
+
+<p>Capacity: <%= @lot.capacity %> spaces. <%= link_to "Edit", edit_admin_lot_path(@lot) %></p>
+
+<h2>Visitor spots</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Spot</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @lot.spots.select(&:persisted?).each do |spot| %>
+      <tr>
+        <td><%= spot.label %></td>
+        <td><%= spot.active? ? "Active" : "Deactivated" %></td>
+        <td>
+          <%= button_to spot.active? ? "Deactivate" : "Activate", admin_lot_spot_path(@lot, spot),
+                method: :patch, params: { spot: { active: !spot.active? } }, class: "link-button" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h3>Add a visitor spot</h3>
+
+<%= form_with model: [ :admin, @lot, @spot ] do |form| %>
+  <%= render "shared/errors", record: @spot %>
+
+  <div class="field">
+    <%= form.label :label, "Spot label" %>
+    <%= form.text_field :label, required: true, placeholder: "V1" %>
+  </div>
+
+  <%= form.submit "Add spot" %>
+<% end %>
+
+<p><%= link_to "Back to lots", admin_lots_path %></p>

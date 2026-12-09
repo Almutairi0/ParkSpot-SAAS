@@ -1,0 +1,7 @@
+<% content_for :title, "Edit #{@lot.name_was}" %>
+
+<h1>Edit <%= @lot.name_was %></h1>
+
+<%= render "form", lot: @lot %>
+
+<p><%= link_to "Back to lot", admin_lot_path(@lot) %></p>

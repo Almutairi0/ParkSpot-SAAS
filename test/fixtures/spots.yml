@@ -1,0 +1,12 @@
+v1:
+  lot: north
+  label: V1
+
+v2:
+  lot: north
+  label: V2
+
+closed:
+  lot: north
+  label: V3
+  active: false

@@ -1,0 +1,15 @@
+<%= form_with model: [ :admin, lot ] do |form| %>
+  <%= render "shared/errors", record: lot %>
+
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true, autofocus: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :capacity, "Capacity (total spaces)" %>
+    <%= form.number_field :capacity, required: true, min: 1 %>
+  </div>
+
+  <%= form.submit %>
+<% end %>

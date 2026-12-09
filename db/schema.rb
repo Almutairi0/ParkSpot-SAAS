@@ -10,7 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_073526) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_081747) do
+  create_table "lots", force: :cascade do |t|
+    t.string "name", null: false
+    t.integer "capacity", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_lots_on_name", unique: true
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "ip_address"
@@ -18,6 +26,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_073526) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "spots", force: :cascade do |t|
+    t.integer "lot_id", null: false
+    t.string "label", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["lot_id", "label"], name: "index_spots_on_lot_id_and_label", unique: true
+    t.index ["lot_id"], name: "index_spots_on_lot_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -30,4 +48,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_073526) do
   end
 
   add_foreign_key "sessions", "users"
+  add_foreign_key "spots", "lots"
 end
