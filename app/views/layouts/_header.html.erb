@@ -7,6 +7,7 @@
       <%= button_to "Sign out", session_path, method: :delete, class: "link-button" %>
     <% else %>
       <%= link_to "Sign in", new_session_path %>
+      <%= link_to "Create account", new_registration_path %>
     <% end %>
   </nav>
 </header>

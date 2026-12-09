@@ -1,6 +1,21 @@
 class User < ApplicationRecord
+  UNIVERSITY_EMAIL_DOMAIN = "uoh.edu.sa"
+
   has_secure_password
   has_many :sessions, dependent: :destroy
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
+
+  validates :email_address, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
+  validate :email_address_must_be_from_the_university
+
+  private
+    def email_address_must_be_from_the_university
+      return if email_address.blank?
+
+      domain = email_address.split("@").last.to_s
+      return if domain == UNIVERSITY_EMAIL_DOMAIN || domain.end_with?(".#{UNIVERSITY_EMAIL_DOMAIN}")
+
+      errors.add(:email_address, "must be a university email (@#{UNIVERSITY_EMAIL_DOMAIN})")
+    end
 end
