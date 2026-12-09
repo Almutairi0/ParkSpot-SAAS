@@ -9,6 +9,11 @@
   <p><%= link_to "My permit requests", permit_requests_path %></p>
 <% end %>
 
+<% if Current.user.staff? %>
+  <p><%= link_to "Reserve a visitor spot", new_reservation_path %></p>
+  <p><%= link_to "My visitor reservations", reservations_path %></p>
+<% end %>
+
 <% if Current.user.admin? %>
   <p><%= link_to "Open the Transport Office admin pages", admin_root_path %></p>
 <% end %>

@@ -1,0 +1,16 @@
+<% content_for :title, "Reservation #{@reservation.reference}" %>
+
+<h1>Reservation <%= @reservation.reference %></h1>
+
+<dl>
+  <dt>Reference number</dt>
+  <dd><strong><%= @reservation.reference %></strong></dd>
+  <dt>Spot</dt>
+  <dd><%= @reservation.spot.name %></dd>
+  <dt>When</dt>
+  <dd><%= l @reservation.starts_at, format: :short %> to <%= l @reservation.ends_at, format: :short %></dd>
+  <dt>Guest</dt>
+  <dd><%= @reservation.visitor_name %> (<%= @reservation.visitor_plate %>)</dd>
+</dl>
+
+<p><%= link_to "All my reservations", reservations_path %></p>

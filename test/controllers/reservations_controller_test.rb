@@ -1,0 +1,53 @@
+require "test_helper"
+
+class ReservationsControllerTest < ActionDispatch::IntegrationTest
+  setup { sign_in_as users(:two) }
+
+  test "offers only the spots free in the chosen slot" do
+    get new_reservation_path, params: { starts_at: at(10), ends_at: at(11) }
+
+    assert_response :success
+    assert_select "select#reservation_spot_id option", text: spots(:v2).name
+    assert_select "select#reservation_spot_id option", text: spots(:v1).name, count: 0
+    assert_select "select#reservation_spot_id option", text: spots(:closed).name, count: 0
+  end
+
+  test "reserves a spot and shows the reference number" do
+    assert_difference -> { Reservation.count }, 1 do
+      post reservations_path, params: { reservation: { spot_id: spots(:v2).id, starts_at: at(10), ends_at: at(11),
+                                                       visitor_name: "Omar", visitor_plate: "GST 200" } }
+    end
+
+    reservation = Reservation.last
+    assert_redirected_to reservation_path(reservation)
+    follow_redirect!
+    assert_match reservation.reference, response.body
+  end
+
+  test "shows errors for missing visitor details" do
+    assert_no_difference -> { Reservation.count } do
+      post reservations_path, params: { reservation: { spot_id: spots(:v2).id, starts_at: at(10), ends_at: at(11),
+                                                       visitor_name: "", visitor_plate: "" } }
+    end
+
+    assert_response :unprocessable_content
+  end
+
+  test "admins don't open the staff reservation pages" do
+    sign_in_as users(:admin)
+    get reservation_path(reservations(:tomorrow))
+    assert_redirected_to root_path
+  end
+
+  test "students can't reserve visitor spots" do
+    sign_in_as users(:one)
+
+    get new_reservation_path
+    assert_redirected_to root_path
+  end
+
+  private
+    def at(hour)
+      Date.tomorrow.in_time_zone.change(hour: hour).iso8601
+    end
+end
