@@ -11,6 +11,35 @@ class Admin::PermitRequestsControllerTest < ActionDispatch::IntegrationTest
     assert_no_match "XYZ 999", response.body
   end
 
+  test "filters by status" do
+    get admin_permit_requests_path, params: { status: "rejected" }
+
+    assert_match "OLD 1", response.body
+    assert_no_match "ABC 1234", response.body
+  end
+
+  test "filters by any status and part of a plate, ignoring case" do
+    get admin_permit_requests_path, params: { status: "any", plate: "xyz" }
+
+    assert_match "XYZ 999", response.body
+    assert_no_match "ABC 1234", response.body
+  end
+
+  test "filters by submission date" do
+    permit_requests(:approved).update_columns(created_at: 3.days.ago)
+
+    get admin_permit_requests_path, params: { status: "any", date: 3.days.ago.to_date.iso8601 }
+    assert_match "XYZ 999", response.body
+    assert_no_match "ABC 1234", response.body
+  end
+
+  test "results sit in a frame the filter form targets, so the page doesn't reload" do
+    get admin_permit_requests_path
+
+    assert_select "form[data-turbo-frame=permit_requests]"
+    assert_select "turbo-frame#permit_requests"
+  end
+
   test "approving changes the status immediately" do
     patch approve_admin_permit_request_path(permit_requests(:pending))
 

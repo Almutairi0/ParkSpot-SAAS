@@ -1,8 +1,16 @@
 class Admin::PermitRequestsController < Admin::BaseController
   before_action :set_pending_request, only: %i[ approve reject ]
 
+  # Shows pending requests unless the admin filters by another status, a submission date or a plate.
   def index
-    @permit_requests = PermitRequest.pending.includes(:user, :lot).order(:created_at)
+    @status = params.fetch(:status, "pending")
+    @date = Date.iso8601(params[:date].to_s) rescue nil
+    @plate = params[:plate].to_s.squish.upcase
+
+    @permit_requests = PermitRequest.includes(:user, :lot).order(:created_at)
+    @permit_requests = @permit_requests.where(status: @status) if PermitRequest.statuses.key?(@status)
+    @permit_requests = @permit_requests.where(created_at: @date.all_day) if @date
+    @permit_requests = @permit_requests.where("plate LIKE ?", "%#{PermitRequest.sanitize_sql_like(@plate)}%") if @plate.present?
   end
 
   def approve
