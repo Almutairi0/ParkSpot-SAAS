@@ -11,6 +11,13 @@
   <dd><%= l @reservation.starts_at, format: :short %> to <%= l @reservation.ends_at, format: :short %></dd>
   <dt>Guest</dt>
   <dd><%= @reservation.visitor_name %> (<%= @reservation.visitor_plate %>)</dd>
+  <dt>Status</dt>
+  <dd><%= @reservation.cancelled? ? "Cancelled" : "Booked" %></dd>
 </dl>
+
+<% if @reservation.cancellable? %>
+  <%= button_to "Cancel this reservation", cancel_reservation_path(@reservation), method: :patch,
+        data: { turbo_confirm: "Cancel reservation #{@reservation.reference}?" } %>
+<% end %>
 
 <p><%= link_to "All my reservations", reservations_path %></p>

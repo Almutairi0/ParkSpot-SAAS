@@ -9,6 +9,16 @@ class ReservationsController < ApplicationController
     @reservation = Current.user.reservations.find(params[:id])
   end
 
+  def cancel
+    reservation = Current.user.reservations.find(params[:id])
+
+    if reservation.cancel
+      redirect_to reservations_path, notice: "Reservation #{reservation.reference} cancelled. The spot is free again."
+    else
+      redirect_to reservation, alert: "Only a reservation that hasn't started yet can be cancelled."
+    end
+  end
+
   # Step 1 picks the slot; once a valid slot is given, step 2 offers only the spots free in it.
   def new
     @reservation = Current.user.reservations.build(starts_at: params[:starts_at], ends_at: params[:ends_at])

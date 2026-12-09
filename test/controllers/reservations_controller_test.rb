@@ -34,6 +34,32 @@ class ReservationsControllerTest < ActionDispatch::IntegrationTest
     assert_match "is already booked for part of that time", response.body
   end
 
+  test "cancels a reservation before it starts and frees the spot at once" do
+    patch cancel_reservation_path(reservations(:tomorrow))
+
+    assert_redirected_to reservations_path
+    assert reservations(:tomorrow).reload.cancelled?
+    assert_includes Spot.free_between(Time.zone.parse(at(10)), Time.zone.parse(at(11))), spots(:v1)
+  end
+
+  test "refuses to cancel a reservation that has started" do
+    reservation = reservations(:tomorrow)
+    reservation.update_columns(starts_at: 1.hour.ago)
+
+    patch cancel_reservation_path(reservation)
+
+    assert_redirected_to reservation_path(reservation)
+    assert_not reservation.reload.cancelled?
+  end
+
+  test "can't cancel someone else's reservation" do
+    sign_in_as users(:admin).tap { it.update!(role: :staff) }
+
+    patch cancel_reservation_path(reservations(:tomorrow))
+    assert_response :not_found
+    assert_not reservations(:tomorrow).reload.cancelled?
+  end
+
   test "shows errors for missing visitor details" do
     assert_no_difference -> { Reservation.count } do
       post reservations_path, params: { reservation: { spot_id: spots(:v2).id, starts_at: at(10), ends_at: at(11),

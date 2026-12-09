@@ -14,6 +14,7 @@
         <th>Spot</th>
         <th>When</th>
         <th>Guest</th>
+        <th>Status</th>
       </tr>
     </thead>
     <tbody>
@@ -23,6 +24,7 @@
           <td><%= reservation.spot.name %></td>
           <td><%= l reservation.starts_at, format: :short %> to <%= l reservation.ends_at, format: :short %></td>
           <td><%= reservation.visitor_name %> (<%= reservation.visitor_plate %>)</td>
+          <td><%= reservation.cancelled? ? "Cancelled" : "Booked" %></td>
         </tr>
       <% end %>
     </tbody>
