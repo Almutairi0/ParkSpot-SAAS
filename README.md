@@ -1,6 +1,6 @@
 # ParkSpot
 
-ParkSpot is a Ruby on Rails SaaS app for the **Campus Transport Office**. Staff and students request parking permits and reserve visitor spots. The office approves requests and sees daily occupancy.
+ParkSpot is a (Ruby on Rails) SaaS app for the **Campus Transport Office**. Staff and students request parking permits and reserve visitor spots. The office approves requests and sees daily occupancy.
 
 SENG 361 team project, Version B, Option 1.
 
